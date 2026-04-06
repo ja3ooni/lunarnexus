@@ -1,0 +1,26 @@
+{
+  "name": "NexusAI Failed Job Retry Escalation",
+  "nodes": [
+    {
+      "parameters": { "triggerTimes": { "item": [{ "mode": "everyMinute" }] } },
+      "id": "Cron_1m",
+      "name": "Cron Every Minute",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [220, 220]
+    },
+    {
+      "parameters": { "url": "http://api:8000/jobs/failed-scan", "method": "GET" },
+      "id": "HTTP_Scan",
+      "name": "Scan Failed Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [460, 220]
+    }
+  ],
+  "connections": {
+    "Cron Every Minute": {
+      "main": [[{ "node": "Scan Failed Jobs", "type": "main", "index": 0 }]]
+    }
+  }
+}

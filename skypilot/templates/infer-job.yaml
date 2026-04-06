@@ -1,0 +1,13 @@
+name: nexusai-infer
+
+resources:
+  accelerators: T4:1
+  cloud: gcp
+  use_spot: true
+
+setup: |
+  echo "NexusAI setup inference environment"
+
+run: |
+  echo "NexusAI inference start"
+  python infer.py --input sample.json

@@ -1,0 +1,15 @@
+name: nexusai-train
+
+resources:
+  accelerators: A10G:1
+  cloud: aws
+  use_spot: true
+
+file_mounts: {}
+
+setup: |
+  echo "NexusAI setup train environment"
+
+run: |
+  echo "NexusAI train job start"
+  python train.py --epochs 3

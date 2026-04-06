@@ -1,0 +1,31 @@
+{
+  "name": "NexusAI Webhook Relay and Alerting",
+  "nodes": [
+    {
+      "parameters": { "path": "nexusai-stripe-relay", "httpMethod": "POST" },
+      "id": "Webhook_Stripe",
+      "name": "Webhook Stripe",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [220, 220]
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/stripe/webhook",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "id": "HTTP_Relay",
+      "name": "Relay to API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [460, 220]
+    }
+  ],
+  "connections": {
+    "Webhook Stripe": {
+      "main": [[{ "node": "Relay to API", "type": "main", "index": 0 }]]
+    }
+  }
+}

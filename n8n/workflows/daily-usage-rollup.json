@@ -1,0 +1,26 @@
+{
+  "name": "NexusAI Daily Usage Rollup",
+  "nodes": [
+    {
+      "parameters": { "triggerTimes": { "item": [{ "mode": "everyDay", "hour": 1 }] } },
+      "id": "Cron_Daily",
+      "name": "Daily 1AM",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [200, 220]
+    },
+    {
+      "parameters": { "url": "http://api:8000/billing/rollup", "method": "POST" },
+      "id": "HTTP_Rollup",
+      "name": "Billing Rollup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [460, 220]
+    }
+  ],
+  "connections": {
+    "Daily 1AM": {
+      "main": [[{ "node": "Billing Rollup", "type": "main", "index": 0 }]]
+    }
+  }
+}

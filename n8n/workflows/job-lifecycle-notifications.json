@@ -1,0 +1,26 @@
+{
+  "name": "NexusAI Job Lifecycle Notifications",
+  "nodes": [
+    {
+      "parameters": { "path": "nexusai-job-events", "httpMethod": "POST" },
+      "id": "Webhook_JobEvents",
+      "name": "Webhook Job Events",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 240]
+    },
+    {
+      "parameters": { "url": "http://api:8000/health", "method": "GET" },
+      "id": "HTTP_Health",
+      "name": "HTTP Health Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 240]
+    }
+  ],
+  "connections": {
+    "Webhook Job Events": {
+      "main": [[{ "node": "HTTP Health Check", "type": "main", "index": 0 }]]
+    }
+  }
+}
